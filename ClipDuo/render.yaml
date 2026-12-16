@@ -1,0 +1,22 @@
+services:
+  - type: worker
+    name: clipduo
+    runtime: docker
+    plan: 1c-2g
+    region: frankfurt
+    numInstances: 1
+    dockerfilePath: ./Dockerfile
+    autoDeployTrigger: "off"
+    disk:
+      name: clipduo-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: SUPPORT
+        sync: false
+      - key: WORKERS
+        value: "1"
+      - key: TZ
+        value: Europe/Moscow
